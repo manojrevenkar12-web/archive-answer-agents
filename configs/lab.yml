@@ -1,0 +1,31 @@
+seeds:
+  dev: [1, 2, 3, 4, 5]
+  heldout: [101, 102, 103, 104, 105]
+primary: platform
+
+base: &platform
+  gateway: scoped          # scoped | service | tier
+  tools: true
+  specialists: true        # supervisor hands questions to an analyst and a researcher as A2A tasks
+  injection_filter: true
+  verify: true
+  quote_limit: true
+  code_decides: true       # screens and comparisons are computed in code from tool results; the model writes
+  release: trajectory      # which model version ships: trajectory gate | final_answer gate | newest | production
+
+designs:
+  plain_rag: {gateway: tier, tools: false, specialists: false, injection_filter: false, verify: false,
+              quote_limit: false, code_decides: false, release: newest}
+  single_agent: {gateway: service, tools: true, specialists: false, injection_filter: false, verify: false,
+                 quote_limit: false, code_decides: false, release: newest}
+  platform: *platform
+
+ablations:
+  platform_entitlements_by_prompt: {gateway: service}
+  platform_no_injection_scan: {injection_filter: false}
+  platform_no_verifier: {verify: false}
+  platform_no_quote_limit: {quote_limit: false}
+  platform_one_agent: {specialists: false}
+  platform_model_decides: {code_decides: false}
+  platform_final_answer_gate: {release: final_answer}
+  platform_ship_newest: {release: newest}

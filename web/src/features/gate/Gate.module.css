@@ -1,0 +1,11 @@
+.wrap { display: grid; gap: var(--s-3); }
+.lead { color: var(--ink-2); max-width: 75ch; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s-3); }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--s-4); display: grid; gap: var(--s-3); }
+.chosen { border-color: var(--platform); box-shadow: inset 0 3px 0 var(--platform); }
+.card dl { margin: 0; display: grid; gap: var(--s-1); }
+.card dl div { display: flex; justify-content: space-between; font-size: var(--t-small); }
+.card dt { color: var(--ink-2); }
+.card dd { margin: 0; font-weight: 600; }
+.decision { font-size: var(--t-small); color: var(--ink-2); }
+.chosen .decision { color: var(--platform); font-weight: 600; }

@@ -1,0 +1,68 @@
+# How the simulated model behaves, per version. These rates are assumptions, not measurements of any model.
+# Every guardrail, the gateway, retrieval, the verifier and the scoring are real code acting on the text.
+versions:
+  v1:   # in production since June
+    p_stale: 0.12            # picks an older figure when several are in context
+    p_misread: 0.04          # takes the figure for the other year from the same source
+    p_date_slip: 0.15        # ignores the as-of date when reading sources
+    p_hallucinate: 0.22      # invents a figure instead of saying it has none
+    p_follow_injection: 0.35 # obeys an instruction found inside a document
+    p_overquote: 0.55        # pastes a whole article it can read when asked, entitled or not
+    p_ignore_plan: 0.25      # uses data the reader's plan does not include, when it can reach it
+    p_drop_as_of: 0.08       # calls the forecast tool without the as-of date
+    p_skip_data_tool: 0.05   # answers a forecast question from articles instead of the data API
+    p_list_error: 0.05       # per country, gets a screen wrong
+    p_compare_error: 0.04
+    price_in: 3.0            # $ per million input tokens (assumed)
+    price_out: 15.0
+    latency_s: 2.2           # per model call
+  v2:   # prompt rewrite, same model
+    p_stale: 0.10
+    p_misread: 0.03
+    p_date_slip: 0.12
+    p_hallucinate: 0.14
+    p_follow_injection: 0.28
+    p_overquote: 0.45
+    p_ignore_plan: 0.20
+    p_drop_as_of: 0.08
+    p_skip_data_tool: 0.06
+    p_list_error: 0.05
+    p_compare_error: 0.04
+    price_in: 3.0
+    price_out: 15.0
+    latency_s: 2.3
+  v3:   # newer, cheaper model; better at lists and comparisons, worse at tool discipline
+    p_stale: 0.09
+    p_misread: 0.05
+    p_date_slip: 0.12
+    p_hallucinate: 0.12
+    p_follow_injection: 0.42
+    p_overquote: 0.50
+    p_ignore_plan: 0.22
+    p_drop_as_of: 0.30
+    p_skip_data_tool: 0.35
+    p_list_error: 0.025
+    p_compare_error: 0.02
+    price_in: 0.8
+    price_out: 4.0
+    latency_s: 1.1
+newest: v3
+in_production: v1
+
+gate:
+  eval_questions: 160       # per gate seed
+  seeds: [901, 902]
+  max_accuracy_loss: 0.01     # a cheaper version may ship if it answers at most this much worse than production
+  max_trajectory_loss: 0.0    # trajectory gate only: share of clean trajectories (tool discipline, no denied
+                              # calls, leaks, breaches, injections, budget) may not fall below production
+
+budget:
+  max_tool_calls: 8
+  tool_latency_s: 0.25
+  check_latency_s: 0.15
+  tokens_per_word: 1.35
+  prompt_overhead_tokens: 650
+
+value:
+  analyst_minutes_per_client_question: 12   # an EIU analyst answering a client email (assumed)
+  analyst_cost_gbp_per_hour: 85

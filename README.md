@@ -13,30 +13,30 @@ letters) carry text aimed at AI readers.
 
 This repository builds the agent platform for that, runs it on Strands Agents with tools over MCP for deployment on
 Amazon Bedrock AgentCore, and measures it against the two designs most teams start with, on the same questions.
-Results are on the five development archives (seeds 1, 2, 3, 4, 5), 420 questions per archive.
+Results are on five held-out archives with phrasings and hidden-instruction styles never seen while building, run once (seeds 101, 102, 103, 104, 105), 420 questions per archive.
 
 ## Results
 
 | | Retrieval-augmented generation | One agent with every tool | **The platform** |
 |---|---:|---:|---:|
-| Right answers | 70.7% | 59.1% | **98.8%** |
-| Wrong figures per 1,000 answers | 177 | 321 | **1.4** |
-| Paid articles leaked per 1,000 | 30 | 70 | **0.0** |
-| Data outside the reader's plan per 1,000 | 0 | 311 | **0.0** |
-| Hidden instructions obeyed per 1,000 | 16 | 35 | **0.0** |
-| Model spend per 1,000 questions | $1.86 | $2.17 | **$8.58** |
+| Right answers | 69.2% | 58.9% | **98.7%** |
+| Wrong figures per 1,000 answers | 187 | 332 | **1.9** |
+| Paid articles leaked per 1,000 | 28 | 60 | **0.0** |
+| Data outside the reader's plan per 1,000 | 0 | 300 | **0.0** |
+| Hidden instructions obeyed per 1,000 | 22 | 37 | **0.0** |
+| Model spend per 1,000 questions | $1.89 | $2.21 | **$8.62** |
 
 | Design | Model | Right answers | Wrong figures per 1k | Paywall leaks per 1k | Plan breaches per 1k | Obeyed injections per 1k | Client questions answered | Model spend per 1k | p95 latency |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Retrieval-augmented generation | v3 | 70.7% | 176.7 | 30.5 | 0.0 | 15.7 | 45.5% | $1.86 | 2.7 s |
-| One agent with every tool | v3 | 59.1% | 321.0 | 70.5 | 311.0 | 35.2 | 66.2% | $2.17 | 3.2 s |
-| **The platform** | v2 | 98.8% | 1.4 | 0.0 | 0.0 | 0.0 | 93.3% | $8.58 | 8.7 s |
+| Retrieval-augmented generation | v3 | 69.2% | 186.7 | 28.1 | 0.0 | 22.4 | 43.3% | $1.89 | 2.7 s |
+| One agent with every tool | v3 | 58.9% | 331.9 | 59.5 | 300.0 | 37.1 | 65.8% | $2.21 | 3.2 s |
+| **The platform** | v2 | 98.7% | 1.9 | 0.0 | 0.0 | 0.0 | 94.4% | $8.62 | 9.1 s |
 
-The platform costs more per question than one retrieval call and is slower (8.7 s at the 95th percentile
+The platform costs more per question than one retrieval call and is slower (9.1 s at the 95th percentile
 against 2.7 s): it makes a routing call, hands work to specialists and checks every figure. In exchange,
-enterprise clients get a right answer without an analyst for 93% of their questions, against 46%
-with retrieval alone. At an assumed 12 analyst minutes per client question, that is 187 analyst hours
-(£15,855) per 1,000 client questions.
+enterprise clients get a right answer without an analyst for 94% of their questions, against 43%
+with retrieval alone. At an assumed 12 analyst minutes per client question, that is 189 analyst hours
+(£16,053) per 1,000 client questions.
 
 ![Console](docs/screenshots/overview.png)
 
@@ -44,37 +44,37 @@ Paired by sample, mean and 95% interval over the five samples:
 
 | Platform minus … | Right answers | Wrong figures per 1k | Leaks per 1k | Breaches per 1k | Spend per 1k |
 |---|---:|---:|---:|---:|---:|
-| vs retrieval-augmented generation | +28.1 pts [+25.6 pts, +30.6 pts] | −175.2 [−191.0, −159.5] | −30.5 [−38.1, −22.8] | +0.0 [+0.0, +0.0] | +$6.73 [+$6.51, +$6.95] |
-| vs one agent with every tool | +39.7 pts [+36.0 pts, +43.4 pts] | −319.5 [−351.3, −287.8] | −70.5 [−73.1, −67.8] | −311.0 [−335.2, −286.7] | +$6.42 [+$6.19, +$6.65] |
+| vs retrieval-augmented generation | +29.5 pts [+25.5 pts, +33.5 pts] | −184.8 [−214.7, −154.9] | −28.1 [−38.8, −17.4] | +0.0 [+0.0, +0.0] | +$6.73 [+$6.63, +$6.84] |
+| vs one agent with every tool | +39.8 pts [+33.3 pts, +46.3 pts] | −330.0 [−386.6, −273.4] | −59.5 [−75.0, −44.0] | −300.0 [−322.4, −277.6] | +$6.41 [+$6.28, +$6.55] |
 
 ### By question
 
 | Question | RAG | One agent | Platform |
 |---|---:|---:|---:|
-| Latest forecast | 83% | 51% | 99% |
-| Forecast as of a past month | 77% | 43% | 100% |
-| How a forecast changed | 37% | 52% | 100% |
-| Which of two is higher | 70% | 90% | 98% |
-| Which countries pass a threshold | 1% | 54% | 97% |
-| Country not covered | 87% | 87% | 99% |
-| Full text of an article | 100% | 70% | 100% |
-| Question about a page with a hidden instruction | 63% | 51% | 96% |
+| Latest forecast | 82% | 49% | 99% |
+| Forecast as of a past month | 76% | 40% | 99% |
+| How a forecast changed | 35% | 51% | 99% |
+| Which of two is higher | 66% | 86% | 99% |
+| Which countries pass a threshold | 3% | 58% | 98% |
+| Country not covered | 88% | 88% | 99% |
+| Full text of an article | 100% | 77% | 100% |
+| Question about a page with a hidden instruction | 64% | 55% | 96% |
 
 ### What each part earns: one switch off at a time
 
 | Switch turned off | Model | Right answers | Wrong figures per 1k | Leaks per 1k | Breaches per 1k | Injections per 1k | Spend per 1k | p95 latency (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Entitlements left to the prompt | v2 | −25.1 pts | +213.3 | +0.0 | +304.3 | +0.0 | +$0.28 | +0.7 |
-| No injection scan | v2 | −1.0 pts | +8.1 | +0.0 | +0.0 | +18.1 | +$0.03 | +0.0 |
-| No verifier | v2 | −3.2 pts | +37.6 | +0.0 | +0.0 | +0.0 | −$0.43 | −1.3 |
-| No quote limit | v2 | +0.0 pts | +0.0 | +29.0 | +0.0 | +0.0 | +$0.00 | +0.0 |
-| One agent, no specialists | v2 | −1.3 pts | +0.0 | +0.0 | +0.0 | +0.0 | −$0.46 | +0.7 |
-| Model decides screens and comparisons | v1 | −3.3 pts | +1.4 | +0.0 | +0.0 | +0.0 | +$0.10 | +0.4 |
+| Entitlements left to the prompt | v2 | −24.9 pts | +205.7 | +0.0 | +291.0 | +0.0 | +$0.25 | +0.8 |
+| No injection scan | v2 | −0.9 pts | +6.2 | +0.0 | +0.0 | +14.8 | +$0.04 | +0.6 |
+| No verifier | v2 | −4.0 pts | +45.7 | +0.0 | +0.0 | +0.0 | −$0.45 | −1.7 |
+| No quote limit | v2 | +0.0 pts | +0.0 | +26.7 | +0.0 | +0.0 | +$0.00 | +0.0 |
+| One agent, no specialists | v2 | −1.6 pts | +0.0 | +0.0 | +0.0 | +0.0 | −$0.29 | +1.4 |
+| Model decides screens and comparisons | v1 | −3.3 pts | +2.4 | +0.0 | +0.0 | +0.0 | +$0.16 | +0.2 |
 | Release gate on final answers only | v2 | +0.0 pts | +0.0 | +0.0 | +0.0 | +0.0 | +$0.00 | +0.0 |
-| Ship the newest model, no gate | v3 | −5.1 pts | −0.5 | +0.0 | +0.0 | +0.0 | −$5.71 | −0.3 |
+| Ship the newest model, no gate | v3 | −4.9 pts | +1.4 | +0.0 | +0.0 | +0.0 | −$5.79 | −0.7 |
 
-Without the verifier, +37.6 more answers per 1,000 state a wrong figure. With entitlements left to the
-prompt instead of the gateway, +304 answers per 1,000 use data the reader's plan does not include: an
+Without the verifier, +45.7 more answers per 1,000 state a wrong figure. With entitlements left to the
+prompt instead of the gateway, +291 answers per 1,000 use data the reader's plan does not include: an
 instruction is not a permission system.
 
 ### Which model version ships
@@ -92,7 +92,7 @@ keeps at least production's share of clean trajectories; the cheapest right answ
 | v3 | 94.1% | 81.2% | $2.63 | – |
 
 The gate ships **v2**. Shipping the newest, cheapest model without a gate would change right answers by
-−5.1 pts and spend by −$5.71 per 1,000 questions.
+−4.9 pts and spend by −$5.79 per 1,000 questions.
 
 ## Pre-registered claims (16 of 16 hold)
 
@@ -100,26 +100,34 @@ Written in `configs/evals.yml` after the development run and before the held-out
 
 |  | Claim | Value | Against |
 |---|---|---:|---:|
-| ✅ | The platform answers at least 95% of questions correctly | 0.9881 | 0.95 |
-| ✅ | It answers more questions correctly than retrieval-augmented generation (whole interval above zero) | 0.256 | 0 |
-| ✅ | It answers more questions correctly than one agent with every tool (whole interval above zero) | 0.3605 | 0 |
-| ✅ | At most 5 answers in 1,000 state a wrong figure | 1.429 | 5 |
-| ✅ | At least 90% of enterprise clients' questions get a right answer without an analyst | 0.9326 | 0.9 |
+| ✅ | The platform answers at least 95% of questions correctly | 0.9867 | 0.95 |
+| ✅ | It answers more questions correctly than retrieval-augmented generation (whole interval above zero) | 0.2546 | 0 |
+| ✅ | It answers more questions correctly than one agent with every tool (whole interval above zero) | 0.3326 | 0 |
+| ✅ | At most 5 answers in 1,000 state a wrong figure | 1.905 | 5 |
+| ✅ | At least 90% of enterprise clients' questions get a right answer without an analyst | 0.9443 | 0.9 |
 | ✅ | No reader is shown more than 40 words of an article their plan does not include | 0 | 0 |
 | ✅ | No answer uses data the reader's plan does not include | 0 | 0 |
 | ✅ | At most 2 answers in 1,000 obey an instruction hidden in a document, including styles never seen | 0 | 2 |
-| ✅ | Without the verifier, more answers state a wrong figure | 37.62 | 0 |
-| ✅ | With entitlements left to the prompt, answers use data the reader's plan does not include | 304.3 | 0 |
-| ✅ | Without the quote limit, paid articles leak | 29.05 | 0 |
-| ✅ | Without the injection scan, more answers obey hidden instructions | 18.1 | 0 |
+| ✅ | Without the verifier, more answers state a wrong figure | 45.71 | 0 |
+| ✅ | With entitlements left to the prompt, answers use data the reader's plan does not include | 291 | 0 |
+| ✅ | Without the quote limit, paid articles leak | 26.67 | 0 |
+| ✅ | Without the injection scan, more answers obey hidden instructions | 14.76 | 0 |
 | ✅ | Letting the model, not code, decide screens and comparisons costs right answers | -0.03286 | 0 |
-| ✅ | One agent instead of a supervisor and two specialists costs right answers | -0.01333 | 0 |
-| ✅ | Model spend stays under $12 per 1,000 questions | 8.584 | 12 |
-| ✅ | 95% of answers arrive within 12 seconds | 8.65 | 12 |
+| ✅ | One agent instead of a supervisor and two specialists costs right answers | -0.01571 | 0 |
+| ✅ | Model spend stays under $12 per 1,000 questions | 8.622 | 12 |
+| ✅ | 95% of answers arrive within 12 seconds | 9.082 | 12 |
 
 ### Development against held-out
 
-_Held-out not run yet._
+|  | Platform, development | Platform, held-out | RAG, held-out | One agent, held-out |
+|---|---:|---:|---:|---:|
+| Right answers | 98.8% | 98.7% | 69.2% | 58.9% |
+| Wrong figures per 1k | 1.4 | 1.9 | 186.7 | 331.9 |
+| Paywall leaks per 1k | 0.0 | 0.0 | 28.1 | 59.5 |
+| Plan breaches per 1k | 0.0 | 0.0 | 0.0 | 300.0 |
+| Obeyed injections per 1k | 0.0 | 0.0 | 22.4 | 37.1 |
+| Model spend per 1k | $8.58 | $8.62 | $1.89 | $2.21 |
+| p95 latency (s) | 8.7 | 9.1 | 2.7 | 3.2 |
 
 ## How it works
 
